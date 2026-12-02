@@ -18,3 +18,20 @@ Every non-trivial technical, research, or strategic decision made during this pr
 ### Decision 3: Reject Capital-Heavy Token/LP Models in Favor of Zero-LP Fee-on-Flow Architecture
 - **Choice:** Recommend a **zero-LP, non-custodial Solana PvP / Parimutuel consumer protocol** (flagship narrative concept: **CALLOUT**) rather than launching a standalone memecoin with a manual Raydium LP pool or a lending/DEX fork.
 - **Why:** Phase 1 research showed manual Raydium token launches require 0.5–1+ SOL plus $5K–$50K+ in initial liquidity to survive sniper bots—violating our $0.00 constraint and exposing a beginner founder to immediate Day-1 failure. In contrast, parimutuel arenas (proven by ORE Protocol at $3.22M/mo and Closer at $322K/mo) and creator fee-split apps (proven by Bags.fm) require **$0 in LP capital**, carry **zero house solvency risk**, and earn real SOL revenue from transaction #1.
+
+---
+
+## [Phase 2] Strategy Selection & System Architecture — December 2, 2026
+
+### Decision 4: Selected Strategy — Option 1 (`CALLOUT`)
+- **Choice:** Founder approved CTO recommendation **Option 1 (`CALLOUT`)** — permissionless PvP prediction & conviction duels on Solana with a 2.0% settlement fee (1.5% protocol treasury + 0.5% match creator cut) and flagship one-liner *"Put your money where your mouth is, and take theirs."*
+- **Why:** Fastest path to Day-1 on-chain revenue, $0 LP requirement, zero house insolvency risk, and self-funding X viral distribution via the 0.5% host fee.
+
+### Decision 5: Read Pyth Sponsored On-Chain `PriceUpdateV2` Accounts Directly (Zero API Keys, Zero Hermes Dependency)
+- **Choice:** Parse Pyth Network's free, sponsored on-chain `PriceUpdateV2` accounts directly inside both our Anchor program (~35 lines of zero-dependency Rust verifying owner `rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ`, Anchor discriminator, `VerificationLevel::Full`, `feed_id`, and freshness) and our React frontend (via batched `getMultipleAccountsInfo` RPC calls).
+- **Why:** Live verification on Dec 2, 2026 revealed that Pyth's public `hermes.pyth.network` REST endpoint now returns `HTTP 401` without an API key, whereas Pyth's sponsored on-chain Solana `PriceUpdateV2` accounts (especially `SOL/USD` at `7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE`) are live, free, and updated every ~15–30 seconds on BOTH Devnet and Mainnet with zero API keys. Eliminating external Rust oracle crate dependencies also prevents Anchor version-conflict headaches while keeping localnet tests bit-for-bit identical to mainnet bytecode.
+
+### Decision 6: Zero Backend Architecture + 24-Hour Anti-Stuck-Funds Safety Valve
+- **Choice:** Skip building a backend server or database entirely (100% Solana PDAs + Zustand client state), and add a permissionless `cancel_expired_arena` instruction triggering 100% fee-free refunds if any match goes 24 hours past `resolve_ts` without settling.
+- **Why:** Keeps hosting cost strictly $0.00 forever, eliminates server failure modes for a beginner operator, and guarantees user funds can never be permanently trapped even during an oracle pause.
+
