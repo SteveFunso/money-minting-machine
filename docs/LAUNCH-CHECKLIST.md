@@ -18,20 +18,18 @@ Complete every box in order before running `./scripts/deploy-mainnet.sh --confir
 
 ---
 
-## 2. Free-Tier Production RPC & `.env` Setup
+## 2. $0.00 Zero-Signup Mainnet RPC Setup (No Paid Helius Plan Needed!)
 
-- [ ] **Create a free Helius Mainnet RPC key ($0/mo — 1,000,000 credits/mo, no credit card):**
-  1. Go to https://dev.helius.xyz and sign in with GitHub.
-  2. Copy your Mainnet RPC URL: `https://mainnet.helius-rpc.com/?api-key=YOUR_KEY`
-- [ ] **Update your local `.env` file** (remember: `.env` is gitignored and never pushed to GitHub):
+- [ ] **Skip Helius's paid $49/mo onboarding screen!** Because CALLOUT reads Arenas via deterministic `getMultipleAccounts` (not `getProgramAccounts`), it runs **100% free with zero signup and zero credit card** on **PublicNode**:
   ```env
-  SOLANA_MAINNET_RPC_URL=https://mainnet.helius-rpc.com/?api-key=YOUR_KEY
+  SOLANA_MAINNET_RPC_URL=https://solana-rpc.publicnode.com
   SOLANA_KEYPAIR_PATH=~/.config/solana/id.json
   VITE_SOLANA_CLUSTER=mainnet-beta
-  VITE_SOLANA_RPC_URL=https://mainnet.helius-rpc.com/?api-key=YOUR_KEY
+  VITE_SOLANA_RPC_URL=https://solana-rpc.publicnode.com
   VITE_CALLOUT_PROGRAM_ID=64auQK2s5USoGmyJqTaxKY6LKPhR1XF3eXwC5EUwvaqE
   VITE_ADMIN_WALLET=<YOUR_MAINNET_ADMIN_PUBKEY>
   ```
+  *(Optional free upgrade later: **Alchemy Free Tier** at https://dashboard.alchemy.com gives 300M free compute units/mo with no credit card required.)*
 - [ ] **Run the safe dry-run first:**
   ```bash
   ./scripts/deploy-mainnet.sh --dry-run

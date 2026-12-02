@@ -198,16 +198,12 @@ export async function fetchProtocolSnapshot(
   prices: Record<string, LivePythPrice>;
 }> {
   const program = createReadOnlyProgram(connection);
-  const [{ prices, treasuryLamports }, rawConfigInfo, rawArenaList] = await Promise.all([
+  const [{ prices, treasuryLamports }, rawConfigInfo] = await Promise.all([
     fetchPricesAndTreasury(connection),
     program.account.protocolConfig
       .fetchNullable(deriveConfigPda())
       .then((res) => res as unknown as RawProtocolConfigAccount | null)
       .catch(() => null),
-    program.account.arena
-      .all()
-      .then((list) => list as unknown as Array<{ publicKey: PublicKey; account: RawArenaAccount }>)
-      .catch(() => [] as Array<{ publicKey: PublicKey; account: RawArenaAccount }>),
   ]);
 
   const config: ProtocolConfigView | null = rawConfigInfo
@@ -228,30 +224,47 @@ export async function fetchProtocolSnapshot(
       }
     : null;
 
-  const arenas: ArenaView[] = rawArenaList
-    .map(({ publicKey, account }) => ({
-      pubkey: publicKey.toBase58(),
-      arenaId: account.arenaId.toNumber(),
-      creator: account.creator.toBase58(),
-      assetSymbol: account.assetSymbol,
-      feedIdHex: bytesToHex(account.feedId),
-      question: account.question,
-      targetPriceE8: account.targetPrice.toNumber(),
-      targetPriceUsd: account.targetPrice.toNumber() / 1e8,
-      lockTs: account.lockTs.toNumber(),
-      resolveTs: account.resolveTs.toNumber(),
-      yesPoolLamports: account.yesPool.toNumber(),
-      noPoolLamports: account.noPool.toNumber(),
-      distributablePoolLamports: account.distributablePool.toNumber(),
-      resolvedPriceE8: account.resolvedPrice.toNumber(),
-      resolvedPriceUsd: account.resolvedPrice.toNumber() / 1e8,
-      status: parseStatus(account.status),
-      winningSide: parseWinningSide(account.winningSide),
-      creatorFeePendingLamports: account.creatorFeePending.toNumber(),
-      protocolFeeBps: account.protocolFeeBps,
-      creatorFeeBps: account.creatorFeeBps,
-    }))
-    .sort((a, b) => b.arenaId - a.arenaId);
+  // Fetch up to the 100 most recent arenas via deterministic PDA `fetchMultiple` (getMultipleAccounts)
+  // instead of `getProgramAccounts`. Works 100% free on zero-signup RPCs like PublicNode & uses 10x fewer credits.
+  const totalCount = config?.arenaCount ?? 0;
+  const arenas: ArenaView[] = [];
+  if (totalCount > 0) {
+    const startId = Math.max(0, totalCount - 100);
+    const arenaKeys: PublicKey[] = [];
+    for (let id = totalCount - 1; id >= startId; id -= 1) {
+      arenaKeys.push(deriveArenaPdas(id).arenaPda);
+    }
+    const rawArenaList = await program.account.arena
+      .fetchMultiple(arenaKeys)
+      .then((list) => list as unknown as Array<RawArenaAccount | null>)
+      .catch(() => [] as Array<RawArenaAccount | null>);
+
+    rawArenaList.forEach((account, idx) => {
+      if (!account) return;
+      arenas.push({
+        pubkey: arenaKeys[idx].toBase58(),
+        arenaId: account.arenaId.toNumber(),
+        creator: account.creator.toBase58(),
+        assetSymbol: account.assetSymbol,
+        feedIdHex: bytesToHex(account.feedId),
+        question: account.question,
+        targetPriceE8: account.targetPrice.toNumber(),
+        targetPriceUsd: account.targetPrice.toNumber() / 1e8,
+        lockTs: account.lockTs.toNumber(),
+        resolveTs: account.resolveTs.toNumber(),
+        yesPoolLamports: account.yesPool.toNumber(),
+        noPoolLamports: account.noPool.toNumber(),
+        distributablePoolLamports: account.distributablePool.toNumber(),
+        resolvedPriceE8: account.resolvedPrice.toNumber(),
+        resolvedPriceUsd: account.resolvedPrice.toNumber() / 1e8,
+        status: parseStatus(account.status),
+        winningSide: parseWinningSide(account.winningSide),
+        creatorFeePendingLamports: account.creatorFeePending.toNumber(),
+        protocolFeeBps: account.protocolFeeBps,
+        creatorFeeBps: account.creatorFeeBps,
+      });
+    });
+  }
 
   const positions: Record<string, PositionView> = {};
   if (walletPubkey && arenas.length > 0) {

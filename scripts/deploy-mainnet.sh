@@ -84,7 +84,7 @@ set -a
 source ".env"
 set +a
 
-MAINNET_RPC="${SOLANA_MAINNET_RPC_URL:-https://api.mainnet-beta.solana.com}"
+MAINNET_RPC="${SOLANA_MAINNET_RPC_URL:-https://solana-rpc.publicnode.com}"
 KEYPAIR_PATH="${SOLANA_KEYPAIR_PATH:-$HOME/.config/solana/id.json}"
 KEYPAIR_PATH="${KEYPAIR_PATH/#\~/$HOME}"
 PROGRAM_KEYPAIR="$ROOT_DIR/target/deploy/callout-keypair.json"

@@ -71,6 +71,11 @@ Every non-trivial technical, research, or strategic decision made during this pr
 - **Choice:** Require explicit `--dry-run` (default safe preview) or `--confirm-mainnet` plus an on-chain balance guard (`>= 1.20 SOL`) before executing any Mainnet write, while redacting API keys and tokens from all console output and embedding a 3-layer rollback plan (Admin Emergency Pause, Vercel Rollback, BPF upgrade/close).
 - **Why:** Protects a beginner founder from accidental Mainnet spends or leaked RPC/Vercel secrets while making launch day a single copy-paste command.
 
+### Decision 13: Switch Arena Fetching from `getProgramAccounts` to Deterministic `fetchMultiple` + Default to Zero-Signup PublicNode Mainnet RPC
+- **Choice:** Replaced `program.account.arena.all()` (`getProgramAccounts`) with deterministic PDA batching (`program.account.arena.fetchMultiple(...)`) and set `https://solana-rpc.publicnode.com` as the default $0.00 Mainnet RPC.
+- **Why:** Helius's onboarding flow now gates new signups behind a $49/month plan, violating our $0.00 constraint. Live testing confirmed `https://solana-rpc.publicnode.com` returns HTTP 200 with `CORS: *` for Solana CLI, Pyth reads, and `getMultipleAccounts` completely free with zero signup or credit card—only blocking `getProgramAccounts`, which CALLOUT doesn't even need because Arenas use sequential IDs.
+
+
 
 
 

@@ -14,7 +14,7 @@ export const SOLANA_CLUSTER =
 export const SOLANA_RPC_URL =
   (import.meta.env.VITE_SOLANA_RPC_URL as string | undefined) ||
   (SOLANA_CLUSTER === "mainnet-beta"
-    ? "https://api.mainnet-beta.solana.com"
+    ? "https://solana-rpc.publicnode.com"
     : "https://api.devnet.solana.com");
 
 export const CALLOUT_PROGRAM_ID =

@@ -40,7 +40,7 @@ Your app is **already live on Solana Devnet (free test mode)** at https://callou
 cd "/Users/stephenadegbola/Documents/Self/Money Minting"
 ```
 
-**Step 2 — Get a free Helius Mainnet RPC URL** (at https://dev.helius.xyz, free tier = 1M requests/mo) and update `SOLANA_MAINNET_RPC_URL` inside your `.env` file.
+**Step 2 — Use the built-in $0.00 zero-signup Mainnet RPC (`https://solana-rpc.publicnode.com`)** — already configured as the default in `deploy-mainnet.sh`! *(You do NOT need to pay $49/mo for Helius. Optional free personal key later: Alchemy Free Tier at https://dashboard.alchemy.com.)*
 
 **Step 3 — Fund your admin wallet with `1.20 SOL` (real SOL):**
 ```bash
