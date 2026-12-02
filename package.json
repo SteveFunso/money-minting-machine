@@ -8,7 +8,7 @@
     "dev": "npm --prefix app run dev",
     "build": "npm --prefix app run build",
     "test:app": "npm --prefix app test",
-    "test:contracts": "node tests/fixtures/create-pyth-fixtures.mjs && anchor test",
+    "test:contracts": "node tests/fixtures/create-pyth-fixtures.mjs && anchor test --validator legacy",
     "test:rust": "cargo test --manifest-path programs/callout/Cargo.toml",
     "test": "npm run test:rust && npm run test:contracts && npm run test:app",
     "init:devnet": "npx ts-node scripts/init-config.ts --cluster devnet"
