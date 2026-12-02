@@ -35,3 +35,20 @@ Every non-trivial technical, research, or strategic decision made during this pr
 - **Choice:** Skip building a backend server or database entirely (100% Solana PDAs + Zustand client state), and add a permissionless `cancel_expired_arena` instruction triggering 100% fee-free refunds if any match goes 24 hours past `resolve_ts` without settling.
 - **Why:** Keeps hosting cost strictly $0.00 forever, eliminates server failure modes for a beginner operator, and guarantees user funds can never be permanently trapped even during an oracle pause.
 
+---
+
+## [Phase 3] Build & Local Verification — December 2, 2026
+
+### Decision 7: Rent-Exempt Vault Cushion (`~0.00089 SOL`) on `TreasuryVault` and `ArenaVault`
+- **Choice:** Seed both `TreasuryVault` (at `initialize_config`) and each `ArenaVault` (at `create_arena`) with Solana's 0-byte rent-exempt minimum (~890,880 lamports) and exclude that cushion from `withdraw_treasury`.
+- **Why:** Solana rejects transactions that leave a System-owned 0-byte account with between `1` and `890,879` lamports. Seeding the tiny rent cushion guarantees that micro-fee deposits (even from 0.01 SOL bets) and 1-lamport integer rounding dust on final winner claims NEVER trigger `InsufficientFundsForRent` errors.
+
+### Decision 8: Configurable `min_duration_secs` and `expire_grace_secs` in `ProtocolConfig`
+- **Choice:** Store `min_duration_secs` (60s mainnet, 10s devnet, 2s localnet) and `expire_grace_secs` (24h mainnet, 5m devnet, 3s localnet) inside `ProtocolConfig` rather than compile-time feature flags.
+- **Why:** Allows the exact same compiled BPF binary to pass fast end-to-end tests on localnet and Devnet while enforcing production-safe 60-second minimums and 24-hour anti-stuck-funds grace periods on Mainnet.
+
+### Decision 9: Anchor 1.2.2 + Agave 4.4.2 Toolchain Compatibility
+- **Choice:** Adopted Anchor 1.2.2 (`CpiContext::new` taking `Pubkey`, `.accountsStrict()` in TypeScript, and `--validator legacy` for `solana-test-validator`), with `vite-plugin-node-polyfills` for browser `Buffer` support and native `<dialog>` / semantic `<form>` patterns from Modern Web Guidance.
+- **Why:** Matches the latest 2026 official Solana Agave 4.4.2 and Anchor 1.2.2 releases with zero TypeScript `any` types and zero paid dependencies.
+
+
