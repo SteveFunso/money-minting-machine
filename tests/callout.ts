@@ -95,7 +95,7 @@ describe("CALLOUT — Full Smart Contract & Edge-Case Suite", () => {
     await expectError(
       program.methods
         .initializeConfig(400, 200, new BN(300), new BN(2), new BN(3))
-        .accounts({
+        .accountsStrict({
           admin: admin.publicKey,
           config: configPda,
           treasuryVault: treasuryPda,
@@ -107,7 +107,7 @@ describe("CALLOUT — Full Smart Contract & Edge-Case Suite", () => {
 
     await program.methods
       .initializeConfig(150, 50, new BN(300), new BN(2), new BN(3))
-      .accounts({
+      .accountsStrict({
         admin: admin.publicKey,
         config: configPda,
         treasuryVault: treasuryPda,
@@ -131,7 +131,7 @@ describe("CALLOUT — Full Smart Contract & Edge-Case Suite", () => {
     await expectError(
       program.methods
         .createArena("   ", "SOL/USD", SOL_FEED_ID, new BN(7_500_000_000), new BN(now + 4), new BN(now + 7))
-        .accounts({
+        .accountsStrict({
           creator: creator.publicKey,
           config: configPda,
           arena: arenaPda,
@@ -147,7 +147,7 @@ describe("CALLOUT — Full Smart Contract & Edge-Case Suite", () => {
     await expectError(
       program.methods
         .createArena("SOL above $0?", "SOL/USD", SOL_FEED_ID, new BN(0), new BN(now + 4), new BN(now + 7))
-        .accounts({
+        .accountsStrict({
           creator: creator.publicKey,
           config: configPda,
           arena: arenaPda,
@@ -169,7 +169,7 @@ describe("CALLOUT — Full Smart Contract & Edge-Case Suite", () => {
         new BN(now + 4),
         new BN(now + 7)
       )
-      .accounts({
+      .accountsStrict({
         creator: creator.publicKey,
         config: configPda,
         arena: arenaPda,
@@ -195,7 +195,7 @@ describe("CALLOUT — Full Smart Contract & Edge-Case Suite", () => {
     await expectError(
       program.methods
         .placeStake({ yes: {} }, new BN(0))
-        .accounts({
+        .accountsStrict({
           player: alice.publicKey,
           config: configPda,
           arena: arenaPda,
@@ -211,7 +211,7 @@ describe("CALLOUT — Full Smart Contract & Edge-Case Suite", () => {
     // Alice stakes 1 SOL on YES, then tops up another 1 SOL on YES (= 2 SOL YES)
     await program.methods
       .placeStake({ yes: {} }, new BN(1 * LAMPORTS_PER_SOL))
-      .accounts({
+      .accountsStrict({
         player: alice.publicKey,
         config: configPda,
         arena: arenaPda,
@@ -224,7 +224,7 @@ describe("CALLOUT — Full Smart Contract & Edge-Case Suite", () => {
 
     await program.methods
       .placeStake({ yes: {} }, new BN(1 * LAMPORTS_PER_SOL))
-      .accounts({
+      .accountsStrict({
         player: alice.publicKey,
         config: configPda,
         arena: arenaPda,
@@ -239,7 +239,7 @@ describe("CALLOUT — Full Smart Contract & Edge-Case Suite", () => {
     await expectError(
       program.methods
         .placeStake({ no: {} }, new BN(0.5 * LAMPORTS_PER_SOL))
-        .accounts({
+        .accountsStrict({
           player: alice.publicKey,
           config: configPda,
           arena: arenaPda,
@@ -255,7 +255,7 @@ describe("CALLOUT — Full Smart Contract & Edge-Case Suite", () => {
     // Bob stakes 2 SOL on NO; Charlie stakes 1 SOL on YES (Total = 5 SOL: 3 YES, 2 NO)
     await program.methods
       .placeStake({ no: {} }, new BN(2 * LAMPORTS_PER_SOL))
-      .accounts({
+      .accountsStrict({
         player: bob.publicKey,
         config: configPda,
         arena: arenaPda,
@@ -268,7 +268,7 @@ describe("CALLOUT — Full Smart Contract & Edge-Case Suite", () => {
 
     await program.methods
       .placeStake({ yes: {} }, new BN(1 * LAMPORTS_PER_SOL))
-      .accounts({
+      .accountsStrict({
         player: charlie.publicKey,
         config: configPda,
         arena: arenaPda,
@@ -283,7 +283,7 @@ describe("CALLOUT — Full Smart Contract & Edge-Case Suite", () => {
     await expectError(
       program.methods
         .resolveArena()
-        .accounts({
+        .accountsStrict({
           resolver: bob.publicKey,
           config: configPda,
           arena: arenaPda,
@@ -308,7 +308,7 @@ describe("CALLOUT — Full Smart Contract & Edge-Case Suite", () => {
     await expectError(
       program.methods
         .placeStake({ no: {} }, new BN(0.1 * LAMPORTS_PER_SOL))
-        .accounts({
+        .accountsStrict({
           player: bob.publicKey,
           config: configPda,
           arena: arenaPda,
@@ -325,7 +325,7 @@ describe("CALLOUT — Full Smart Contract & Edge-Case Suite", () => {
     await expectError(
       program.methods
         .resolveArena()
-        .accounts({
+        .accountsStrict({
           resolver: alice.publicKey,
           config: configPda,
           arena: arenaPda,
@@ -344,7 +344,7 @@ describe("CALLOUT — Full Smart Contract & Edge-Case Suite", () => {
     await expectError(
       program.methods
         .resolveArena()
-        .accounts({
+        .accountsStrict({
           resolver: alice.publicKey,
           config: configPda,
           arena: arenaPda,
@@ -365,7 +365,7 @@ describe("CALLOUT — Full Smart Contract & Edge-Case Suite", () => {
     // Permissionless resolve using official Pyth SOL/USD fixture ($80.00 >= $75.00 -> YES wins!)
     await program.methods
       .resolveArena()
-      .accounts({
+      .accountsStrict({
         resolver: intruder.publicKey,
         config: configPda,
         arena: arenaPda,
@@ -393,7 +393,7 @@ describe("CALLOUT — Full Smart Contract & Edge-Case Suite", () => {
     await expectError(
       program.methods
         .claimPayout()
-        .accounts({
+        .accountsStrict({
           player: bob.publicKey,
           arena: arenaPda,
           arenaVault: vaultPda,
@@ -409,7 +409,7 @@ describe("CALLOUT — Full Smart Contract & Edge-Case Suite", () => {
     const aliceBefore = await connection.getBalance(alice.publicKey);
     await program.methods
       .claimPayout()
-      .accounts({
+      .accountsStrict({
         player: alice.publicKey,
         arena: arenaPda,
         arenaVault: vaultPda,
@@ -425,7 +425,7 @@ describe("CALLOUT — Full Smart Contract & Edge-Case Suite", () => {
     await expectError(
       program.methods
         .claimPayout()
-        .accounts({
+        .accountsStrict({
           player: alice.publicKey,
           arena: arenaPda,
           arenaVault: vaultPda,
@@ -441,7 +441,7 @@ describe("CALLOUT — Full Smart Contract & Edge-Case Suite", () => {
     const charlieBefore = await connection.getBalance(charlie.publicKey);
     await program.methods
       .claimPayout()
-      .accounts({
+      .accountsStrict({
         player: charlie.publicKey,
         arena: arenaPda,
         arenaVault: vaultPda,
@@ -469,7 +469,7 @@ describe("CALLOUT — Full Smart Contract & Edge-Case Suite", () => {
         new BN(now + 3),
         new BN(now + 6)
       )
-      .accounts({
+      .accountsStrict({
         creator: creator.publicKey,
         config: configPda,
         arena: arenaPda,
@@ -481,7 +481,7 @@ describe("CALLOUT — Full Smart Contract & Edge-Case Suite", () => {
 
     await program.methods
       .placeStake({ yes: {} }, new BN(0.5 * LAMPORTS_PER_SOL))
-      .accounts({
+      .accountsStrict({
         player: alice.publicKey,
         config: configPda,
         arena: arenaPda,
@@ -494,7 +494,7 @@ describe("CALLOUT — Full Smart Contract & Edge-Case Suite", () => {
 
     await program.methods
       .placeStake({ no: {} }, new BN(0.5 * LAMPORTS_PER_SOL))
-      .accounts({
+      .accountsStrict({
         player: bob.publicKey,
         config: configPda,
         arena: arenaPda,
@@ -511,7 +511,7 @@ describe("CALLOUT — Full Smart Contract & Edge-Case Suite", () => {
 
     await program.methods
       .resolveArena()
-      .accounts({
+      .accountsStrict({
         resolver: bob.publicKey,
         config: configPda,
         arena: arenaPda,
@@ -530,7 +530,7 @@ describe("CALLOUT — Full Smart Contract & Edge-Case Suite", () => {
     const bobBefore = await connection.getBalance(bob.publicKey);
     await program.methods
       .claimPayout()
-      .accounts({
+      .accountsStrict({
         player: bob.publicKey,
         arena: arenaPda,
         arenaVault: vaultPda,
@@ -558,7 +558,7 @@ describe("CALLOUT — Full Smart Contract & Edge-Case Suite", () => {
         new BN(now + 3),
         new BN(now + 6)
       )
-      .accounts({
+      .accountsStrict({
         creator: creator.publicKey,
         config: configPda,
         arena: arenaPda,
@@ -570,7 +570,7 @@ describe("CALLOUT — Full Smart Contract & Edge-Case Suite", () => {
 
     await program.methods
       .placeStake({ yes: {} }, new BN(0.5 * LAMPORTS_PER_SOL))
-      .accounts({
+      .accountsStrict({
         player: alice.publicKey,
         config: configPda,
         arena: arenaPda,
@@ -588,7 +588,7 @@ describe("CALLOUT — Full Smart Contract & Edge-Case Suite", () => {
     const treasuryBefore = await connection.getBalance(treasuryPda);
     await program.methods
       .resolveArena()
-      .accounts({
+      .accountsStrict({
         resolver: alice.publicKey,
         config: configPda,
         arena: arenaPda,
@@ -610,7 +610,7 @@ describe("CALLOUT — Full Smart Contract & Edge-Case Suite", () => {
     const aliceBefore = await connection.getBalance(alice.publicKey);
     await program.methods
       .claimPayout()
-      .accounts({
+      .accountsStrict({
         player: alice.publicKey,
         arena: arenaPda,
         arenaVault: vaultPda,
@@ -638,7 +638,7 @@ describe("CALLOUT — Full Smart Contract & Edge-Case Suite", () => {
         new BN(now + 3),
         new BN(now + 6)
       )
-      .accounts({
+      .accountsStrict({
         creator: creator.publicKey,
         config: configPda,
         arena: arenaPda,
@@ -650,7 +650,7 @@ describe("CALLOUT — Full Smart Contract & Edge-Case Suite", () => {
 
     await program.methods
       .placeStake({ yes: {} }, new BN(0.2 * LAMPORTS_PER_SOL))
-      .accounts({
+      .accountsStrict({
         player: alice.publicKey,
         config: configPda,
         arena: arenaPda,
@@ -663,7 +663,7 @@ describe("CALLOUT — Full Smart Contract & Edge-Case Suite", () => {
 
     await program.methods
       .placeStake({ no: {} }, new BN(0.2 * LAMPORTS_PER_SOL))
-      .accounts({
+      .accountsStrict({
         player: bob.publicKey,
         config: configPda,
         arena: arenaPda,
@@ -682,7 +682,7 @@ describe("CALLOUT — Full Smart Contract & Edge-Case Suite", () => {
     await expectError(
       program.methods
         .resolveArena()
-        .accounts({
+        .accountsStrict({
           resolver: alice.publicKey,
           config: configPda,
           arena: arenaPda,
@@ -704,7 +704,7 @@ describe("CALLOUT — Full Smart Contract & Edge-Case Suite", () => {
 
     await program.methods
       .cancelExpiredArena()
-      .accounts({
+      .accountsStrict({
         caller: intruder.publicKey,
         config: configPda,
         arena: arenaPda,
@@ -719,7 +719,7 @@ describe("CALLOUT — Full Smart Contract & Edge-Case Suite", () => {
     const aliceBefore = await connection.getBalance(alice.publicKey);
     await program.methods
       .claimPayout()
-      .accounts({
+      .accountsStrict({
         player: alice.publicKey,
         arena: arenaPda,
         arenaVault: vaultPda,
@@ -737,7 +737,7 @@ describe("CALLOUT — Full Smart Contract & Edge-Case Suite", () => {
     await expectError(
       program.methods
         .withdrawTreasury(new BN(10_000_000))
-        .accounts({
+        .accountsStrict({
           admin: intruder.publicKey,
           config: configPda,
           treasuryVault: treasuryPda,
@@ -752,7 +752,7 @@ describe("CALLOUT — Full Smart Contract & Edge-Case Suite", () => {
     await expectError(
       program.methods
         .withdrawTreasury(new BN(0))
-        .accounts({
+        .accountsStrict({
           admin: admin.publicKey,
           config: configPda,
           treasuryVault: treasuryPda,
@@ -766,7 +766,7 @@ describe("CALLOUT — Full Smart Contract & Edge-Case Suite", () => {
     const adminBefore = await connection.getBalance(admin.publicKey);
     await program.methods
       .withdrawTreasury(new BN(90_000_000))
-      .accounts({
+      .accountsStrict({
         admin: admin.publicKey,
         config: configPda,
         treasuryVault: treasuryPda,
@@ -779,7 +779,7 @@ describe("CALLOUT — Full Smart Contract & Edge-Case Suite", () => {
     // Admin pauses protocol -> new arena creation is rejected
     await program.methods
       .updateConfig(150, 50, new BN(300), true)
-      .accounts({
+      .accountsStrict({
         admin: admin.publicKey,
         config: configPda,
       })
@@ -790,7 +790,7 @@ describe("CALLOUT — Full Smart Contract & Edge-Case Suite", () => {
     await expectError(
       program.methods
         .createArena("Paused test", "SOL/USD", SOL_FEED_ID, new BN(7_500_000_000), new BN(now + 3), new BN(now + 6))
-        .accounts({
+        .accountsStrict({
           creator: creator.publicKey,
           config: configPda,
           arena: arenaPda,
@@ -805,7 +805,7 @@ describe("CALLOUT — Full Smart Contract & Edge-Case Suite", () => {
     // Unpause cleanly
     await program.methods
       .updateConfig(150, 50, new BN(300), false)
-      .accounts({
+      .accountsStrict({
         admin: admin.publicKey,
         config: configPda,
       })
