@@ -51,4 +51,17 @@ Every non-trivial technical, research, or strategic decision made during this pr
 - **Choice:** Adopted Anchor 1.2.2 (`CpiContext::new` taking `Pubkey`, `.accountsStrict()` in TypeScript, and `--validator legacy` for `solana-test-validator`), with `vite-plugin-node-polyfills` for browser `Buffer` support and native `<dialog>` / semantic `<form>` patterns from Modern Web Guidance.
 - **Why:** Matches the latest 2026 official Solana Agave 4.4.2 and Anchor 1.2.2 releases with zero TypeScript `any` types and zero paid dependencies.
 
+---
+
+## [Phase 4] Testnet Deployment & Live Integration Verification — December 2, 2026
+
+### Decision 10: Deploy Frontend on Vercel Free Tier (`https://callout-solana.vercel.app`) & Push to Private Repo `SteveFunso/money-minting-machine`
+- **Choice:** Deployed the Vite SPA directly to Vercel Hobby Free Tier using the founder's `VERCEL_TOKEN` from `.env` (never committed) and pushed the repository to `SteveFunso/money-minting-machine` using ephemeral `http.extraheader` auth so `GITHUB_TOKEN` is never persisted in `.git/config`.
+- **Why:** Gives the founder an instant, production-grade HTTPS URL with automatic GitHub Actions CI (`CALLOUT CI` passing) at $0.00 cost while keeping all credentials strictly out of Git history.
+
+### Decision 11: Live Devnet Verification Against Official Sponsored Pyth SOL/USD Feed
+- **Choice:** Deployed `callout.so` (`64auQK2s5USoGmyJqTaxKY6LKPhR1XF3eXwC5EUwvaqE`) to Solana Devnet (using only `0.704 Devnet SOL` rent) and ran a live 10-step E2E test settling directly against Pyth's live Devnet `SOL/USD` account (`7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE`).
+- **Why:** Proves end-to-end that real SOL escrows, live Pyth oracle verification, automatic 1.5% treasury fee collection, 0.5% creator fee payouts, winner claims, and all 6 security rejections work identically on a live public Solana cluster.
+
+
 
