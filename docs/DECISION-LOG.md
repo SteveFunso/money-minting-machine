@@ -63,5 +63,14 @@ Every non-trivial technical, research, or strategic decision made during this pr
 - **Choice:** Deployed `callout.so` (`64auQK2s5USoGmyJqTaxKY6LKPhR1XF3eXwC5EUwvaqE`) to Solana Devnet (using only `0.704 Devnet SOL` rent) and ran a live 10-step E2E test settling directly against Pyth's live Devnet `SOL/USD` account (`7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE`).
 - **Why:** Proves end-to-end that real SOL escrows, live Pyth oracle verification, automatic 1.5% treasury fee collection, 0.5% creator fee payouts, winner claims, and all 6 security rejections work identically on a live public Solana cluster.
 
+---
+
+## [Phase 5] Mainnet Prep & Founder Handoff — December 2, 2026
+
+### Decision 12: Explicit `--confirm-mainnet` Safety Gate + Secret Redaction in `deploy-mainnet.sh`
+- **Choice:** Require explicit `--dry-run` (default safe preview) or `--confirm-mainnet` plus an on-chain balance guard (`>= 1.20 SOL`) before executing any Mainnet write, while redacting API keys and tokens from all console output and embedding a 3-layer rollback plan (Admin Emergency Pause, Vercel Rollback, BPF upgrade/close).
+- **Why:** Protects a beginner founder from accidental Mainnet spends or leaked RPC/Vercel secrets while making launch day a single copy-paste command.
+
+
 
 
