@@ -4,7 +4,7 @@ export type SideKey = "yes" | "no";
 export type WinningSideKey = "none" | "yes" | "no";
 export type ArenaStatusKey = "open" | "resolved" | "refundable";
 export type ArenaFilterTab = "all" | "open" | "settle" | "finished";
-export type AppViewTab = "arenas" | "positions" | "admin";
+export type AppViewTab = "swap" | "reclaim" | "arenas" | "positions" | "admin";
 
 export interface AssetFeedConfig {
   symbol: string;

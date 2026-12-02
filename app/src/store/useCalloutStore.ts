@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import type { Connection, PublicKey } from "@solana/web3.js";
 import { fetchProtocolSnapshot, friendlyErrorMessage } from "../lib/calloutClient";
+import { SOLANA_CLUSTER } from "../lib/constants";
 import type {
   AppViewTab,
   ArenaFilterTab,
@@ -16,6 +17,7 @@ interface CalloutState {
   arenas: ArenaView[];
   positions: Record<string, PositionView>;
   prices: Record<string, LivePythPrice>;
+  feeReceiverLamports: number;
   loading: boolean;
   error: string | null;
   lastUpdated: number | null;
@@ -45,11 +47,12 @@ export const useCalloutStore = create<CalloutState>((set) => ({
   arenas: [],
   positions: {},
   prices: {},
+  feeReceiverLamports: 0,
   loading: false,
   error: null,
   lastUpdated: null,
 
-  activeView: "arenas",
+  activeView: SOLANA_CLUSTER === "mainnet-beta" ? "reclaim" : "arenas",
   filterTab: "all",
   assetFilter: "ALL",
   searchQuery: "",
@@ -81,6 +84,7 @@ export const useCalloutStore = create<CalloutState>((set) => ({
         arenas: snapshot.arenas,
         positions: snapshot.positions,
         prices: snapshot.prices,
+        feeReceiverLamports: snapshot.feeReceiverLamports ?? 0,
         loading: false,
         error: null,
         lastUpdated: Date.now(),

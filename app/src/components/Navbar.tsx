@@ -1,4 +1,4 @@
-import { Flame, RefreshCw, ShieldCheck, Ticket, Zap } from "lucide-react";
+import { ArrowLeftRight, Coins, Flame, RefreshCw, ShieldCheck, Ticket, Zap } from "lucide-react";
 import { WalletMultiButton } from "@solana/wallet-adapter-react-ui";
 import { SOLANA_CLUSTER } from "../lib/constants";
 import type { AppViewTab } from "../types/callout";
@@ -52,12 +52,40 @@ export function Navbar({
           </span>
         </div>
 
-        <nav aria-label="Primary" className="flex items-center gap-1">
+        <nav aria-label="Primary" className="flex flex-wrap items-center gap-1">
+          <button
+            type="button"
+            onClick={() => onSelectView("reclaim")}
+            aria-current={activeView === "reclaim" ? "page" : undefined}
+            className={`flex min-h-[44px] items-center gap-1.5 rounded-xl px-3 text-sm font-semibold transition ${
+              activeView === "reclaim"
+                ? "bg-emerald-500/20 text-emerald-200 ring-1 ring-emerald-500/40"
+                : "text-slate-300 hover:bg-surface hover:text-white"
+            }`}
+          >
+            <Coins className="h-4 w-4 text-amber-400" aria-hidden="true" />
+            <span>Reclaim SOL</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onSelectView("swap")}
+            aria-current={activeView === "swap" ? "page" : undefined}
+            className={`flex min-h-[44px] items-center gap-1.5 rounded-xl px-3 text-sm font-semibold transition ${
+              activeView === "swap"
+                ? "bg-emerald-500/20 text-emerald-200 ring-1 ring-emerald-500/40"
+                : "text-slate-300 hover:bg-surface hover:text-white"
+            }`}
+          >
+            <ArrowLeftRight className="h-4 w-4 text-emerald-400" aria-hidden="true" />
+            <span>Instant Swap</span>
+          </button>
+
           <button
             type="button"
             onClick={() => onSelectView("arenas")}
             aria-current={activeView === "arenas" ? "page" : undefined}
-            className={`min-h-[44px] rounded-xl px-3.5 text-sm font-semibold transition ${
+            className={`min-h-[44px] rounded-xl px-3 text-sm font-semibold transition ${
               activeView === "arenas"
                 ? "bg-surfaceHover text-white ring-1 ring-borderSubtle"
                 : "text-slate-400 hover:bg-surface hover:text-slate-100"

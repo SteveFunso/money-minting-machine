@@ -25,6 +25,23 @@ export const ENV_ADMIN_WALLET =
   (import.meta.env.VITE_ADMIN_WALLET as string | undefined) || "";
 
 /**
+ * Mainnet fee receiver wallet for zero-deploy Instant Swap (0.85%) & Reclaim SOL (10%).
+ * Every fee flows straight into this wallet on-chain and self-funds the 0.75 SOL Mainnet PvP deploy!
+ */
+export const FEE_RECEIVER_WALLET =
+  (import.meta.env.VITE_FEE_RECEIVER_WALLET as string | undefined) ||
+  ENV_ADMIN_WALLET ||
+  "E55bvuCVWoVrTRCedqwJS3s6HHfGovbMc5sfui3BTSR9";
+
+export const SWAP_PLATFORM_FEE_BPS = 85; // 0.85% transparent platform fee
+export const RECLAIM_SERVICE_FEE_BPS = 1000; // 10.00% transparent service fee on reclaimed rent
+export const MAINNET_UNLOCK_GOAL_SOL = 0.75; // Self-funded SOL needed to deploy callout.so on Mainnet
+
+export const SPL_TOKEN_PROGRAM_ID = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA";
+export const ASSOCIATED_TOKEN_PROGRAM_ID = "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL";
+export const WSOL_MINT = "So11111111111111111111111111111111111111112";
+
+/**
  * Official Pyth Network sponsored on-chain PriceUpdateV2 accounts (identical on Devnet & Mainnet).
  * SOL/USD is actively cranked every ~15-30 seconds for $0 with zero API keys.
  */

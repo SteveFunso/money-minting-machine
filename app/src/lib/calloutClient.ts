@@ -4,6 +4,7 @@ import calloutIdlJson from "../idl/callout.json";
 import type { Callout } from "../idl/calloutTypes";
 import {
   CALLOUT_PROGRAM_ID,
+  FEE_RECEIVER_WALLET,
   LAMPORTS_PER_SOL,
   RENT_EXEMPT_EMPTY_LAMPORTS,
   SUPPORTED_ASSETS,
@@ -165,10 +166,15 @@ export function friendlyErrorMessage(err: unknown): string {
 export async function fetchPricesAndTreasury(connection: Connection): Promise<{
   prices: Record<string, LivePythPrice>;
   treasuryLamports: number;
+  feeReceiverLamports: number;
 }> {
   const pythKeys = SUPPORTED_ASSETS.map((a) => new PublicKey(a.pythAccount));
   const treasuryKey = deriveTreasuryPda();
-  const infos = await connection.getMultipleAccountsInfo([...pythKeys, treasuryKey], "confirmed");
+  const feeReceiverKey = new PublicKey(FEE_RECEIVER_WALLET);
+  const infos = await connection.getMultipleAccountsInfo(
+    [...pythKeys, treasuryKey, feeReceiverKey],
+    "confirmed"
+  );
 
   const prices: Record<string, LivePythPrice> = {};
   const nowSecs = Math.floor(Date.now() / 1000);
@@ -183,9 +189,11 @@ export async function fetchPricesAndTreasury(connection: Connection): Promise<{
   });
 
   const treasuryInfo = infos[SUPPORTED_ASSETS.length];
+  const feeReceiverInfo = infos[SUPPORTED_ASSETS.length + 1];
   const treasuryLamports = treasuryInfo?.lamports ?? 0;
+  const feeReceiverLamports = feeReceiverInfo?.lamports ?? 0;
 
-  return { prices, treasuryLamports };
+  return { prices, treasuryLamports, feeReceiverLamports };
 }
 
 export async function fetchProtocolSnapshot(
@@ -196,9 +204,10 @@ export async function fetchProtocolSnapshot(
   arenas: ArenaView[];
   positions: Record<string, PositionView>;
   prices: Record<string, LivePythPrice>;
+  feeReceiverLamports: number;
 }> {
   const program = createReadOnlyProgram(connection);
-  const [{ prices, treasuryLamports }, rawConfigInfo] = await Promise.all([
+  const [{ prices, treasuryLamports, feeReceiverLamports }, rawConfigInfo] = await Promise.all([
     fetchPricesAndTreasury(connection),
     program.account.protocolConfig
       .fetchNullable(deriveConfigPda())
@@ -286,7 +295,7 @@ export async function fetchProtocolSnapshot(
     });
   }
 
-  return { config, arenas, positions, prices };
+  return { config, arenas, positions, prices, feeReceiverLamports };
 }
 
 export async function createArenaTx(

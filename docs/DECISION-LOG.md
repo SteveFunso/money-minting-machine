@@ -75,6 +75,11 @@ Every non-trivial technical, research, or strategic decision made during this pr
 - **Choice:** Replaced `program.account.arena.all()` (`getProgramAccounts`) with deterministic PDA batching (`program.account.arena.fetchMultiple(...)`) and set `https://solana-rpc.publicnode.com` as the default $0.00 Mainnet RPC.
 - **Why:** Helius's onboarding flow now gates new signups behind a $49/month plan, violating our $0.00 constraint. Live testing confirmed `https://solana-rpc.publicnode.com` returns HTTP 200 with `CORS: *` for Solana CLI, Pyth reads, and `getMultipleAccounts` completely free with zero signup or credit card—only blocking `getProgramAccounts`, which CALLOUT doesn't even need because Arenas use sequential IDs.
 
+### Decision 14: Launch Zero-Deploy Mainnet Revenue Engines (Instant Swap 0.85% + Reclaim Trapped SOL 10%) to Self-Fund Custom PvP Arena Mainnet Deploy
+- **Choice:** Shipped two live Solana Mainnet revenue products inside `https://callout-solana.vercel.app` using Solana's already-deployed Mainnet programs (Jupiter Aggregator + SPL Token Program + System Program) at **$0.00 deploy cost**, paired with a live `0.75 SOL` Self-Funding Unlock Progress Bar.
+- **Why:** Allows the founder to start collecting real Mainnet SOL/dollars today with $0.00 upfront and zero grant wait time—and automatically accumulates the ~0.71 SOL rent needed to deploy the custom `callout.so` PvP Arena contract on Mainnet without ever spending out of pocket.
+
+
 
 
 

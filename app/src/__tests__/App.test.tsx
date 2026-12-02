@@ -48,6 +48,7 @@ vi.mock("../lib/calloutClient", async (importOriginal) => {
           ageSecs: 10,
         },
       },
+      feeReceiverLamports: 250_000_000,
     })),
     placeStakeTx: (...args: unknown[]) => mockPlaceStakeTx(...(args as [])),
     createArenaTx: (...args: unknown[]) => mockCreateArenaTx(...(args as [])),

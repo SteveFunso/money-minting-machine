@@ -7,9 +7,12 @@ import { CreateArenaModal } from "./components/CreateArenaModal";
 import { FilterBar } from "./components/FilterBar";
 import { GeoDisclaimerBanner } from "./components/GeoDisclaimerBanner";
 import { HeroBanner } from "./components/HeroBanner";
+import { InstantSwapView } from "./components/InstantSwapView";
 import { MyPositionsView } from "./components/MyPositionsView";
 import { Navbar } from "./components/Navbar";
 import { PriceTicker } from "./components/PriceTicker";
+import { ReclaimSolView } from "./components/ReclaimSolView";
+import { SelfFundingBanner } from "./components/SelfFundingBanner";
 import { StakeModal } from "./components/StakeModal";
 import { ToastList } from "./components/ToastList";
 import {
@@ -23,7 +26,12 @@ import {
   updateConfigTx,
   withdrawTreasuryTx,
 } from "./lib/calloutClient";
-import { CALLOUT_PROGRAM_ID, ENV_ADMIN_WALLET, solscanAccountUrl } from "./lib/constants";
+import {
+  CALLOUT_PROGRAM_ID,
+  ENV_ADMIN_WALLET,
+  SOLANA_CLUSTER,
+  solscanAccountUrl,
+} from "./lib/constants";
 import { computeClaimableLamports } from "./lib/math";
 import { useCalloutStore } from "./store/useCalloutStore";
 import type { AnchorWalletLike, ArenaView, SideKey } from "./types/callout";
@@ -38,6 +46,7 @@ export function CalloutShell() {
     arenas,
     positions,
     prices,
+    feeReceiverLamports,
     loading,
     error,
     activeView,
@@ -191,6 +200,44 @@ export function CalloutShell() {
               Retry
             </button>
           </div>
+        )}
+
+        {SOLANA_CLUSTER === "mainnet-beta" && !config && (
+          <SelfFundingBanner
+            feeReceiverLamports={feeReceiverLamports}
+            onGoSwap={() => setActiveView("swap")}
+            onGoReclaim={() => setActiveView("reclaim")}
+          />
+        )}
+
+        {activeView === "reclaim" && (
+          <ReclaimSolView
+            connection={connection}
+            wallet={anchorWallet}
+            feeReceiverLamports={feeReceiverLamports}
+            onSuccess={(title, txSignature) => {
+              pushToast({ tone: "success", title, txSignature });
+              handleRefresh();
+            }}
+            onError={(title, detail) => {
+              pushToast({ tone: "error", title, detail });
+            }}
+          />
+        )}
+
+        {activeView === "swap" && (
+          <InstantSwapView
+            connection={connection}
+            wallet={anchorWallet}
+            feeReceiverLamports={feeReceiverLamports}
+            onSuccess={(title, txSignature) => {
+              pushToast({ tone: "success", title, txSignature });
+              handleRefresh();
+            }}
+            onError={(title, detail) => {
+              pushToast({ tone: "error", title, detail });
+            }}
+          />
         )}
 
         {activeView === "arenas" && (
