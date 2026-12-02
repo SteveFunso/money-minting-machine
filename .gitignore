@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+app/node_modules/
+
+# Environment & secrets (NEVER commit private keys or .env)
+.env
+.env.local
+app/.env
+app/.env.local
+*.keypair.json
+wallet.json
+
+# Rust / Anchor / Solana build outputs
+target/
+.anchor/
+test-ledger/
+**/*.rs.bk
+
+# Frontend build & coverage
+app/dist/
+app/coverage/
+
+# OS & editor files
+.DS_Store
+*.log
+.vscode/
+.idea/

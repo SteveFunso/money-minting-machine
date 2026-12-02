@@ -1,0 +1,37 @@
+name: CALLOUT CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  frontend:
+    name: Frontend Tests & Production Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: app/package-lock.json
+      - name: Install frontend dependencies
+        working-directory: app
+        run: npm ci
+      - name: Type-check & run Vitest suite
+        working-directory: app
+        run: npm run typecheck && npm test
+      - name: Build production bundle
+        working-directory: app
+        run: npm run build
+
+  rust-unit-tests:
+    name: Smart Contract Unit Tests (Rust)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Run pure Rust smart contract unit tests
+        run: cargo test --manifest-path programs/callout/Cargo.toml
