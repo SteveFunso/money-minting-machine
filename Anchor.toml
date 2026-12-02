@@ -15,9 +15,6 @@ callout = "64auQK2s5USoGmyJqTaxKY6LKPhR1XF3eXwC5EUwvaqE"
 [programs.mainnet]
 callout = "64auQK2s5USoGmyJqTaxKY6LKPhR1XF3eXwC5EUwvaqE"
 
-[registry]
-url = "https://api.apr.dev"
-
 [provider]
 cluster = "localnet"
 wallet = "~/.config/solana/id.json"
