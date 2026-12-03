@@ -37,6 +37,8 @@ export const SWAP_PLATFORM_FEE_BPS = 85; // 0.85% transparent platform fee
 export const RECLAIM_SERVICE_FEE_BPS = 1000; // 10.00% transparent service fee on reclaimed rent
 export const MAINNET_UNLOCK_GOAL_SOL = 0.75; // Self-funded SOL needed to deploy callout.so on Mainnet
 
+export const GITHUB_REPO_URL = "https://github.com/SteveFunso/money-minting-machine";
+
 export const SPL_TOKEN_PROGRAM_ID = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA";
 export const ASSOCIATED_TOKEN_PROGRAM_ID = "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL";
 export const WSOL_MINT = "So11111111111111111111111111111111111111112";

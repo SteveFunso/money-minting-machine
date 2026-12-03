@@ -3,6 +3,7 @@ import type { Connection } from "@solana/web3.js";
 import { ArrowDownUp, ExternalLink, Loader2, RefreshCw, Sparkles, Zap } from "lucide-react";
 import {
   FEE_RECEIVER_WALLET,
+  GITHUB_REPO_URL,
   SOLANA_CLUSTER,
   SWAP_PLATFORM_FEE_BPS,
   solscanAccountUrl,
@@ -399,20 +400,31 @@ export function InstantSwapView({
           </button>
         </form>
 
-        <div className="mt-4 flex items-center justify-between border-t border-borderSubtle/70 pt-3 text-[11px] text-slate-400">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-borderSubtle/70 pt-3 text-[11px] text-slate-400">
           <span className="inline-flex items-center gap-1">
             <Sparkles className="h-3.5 w-3.5 text-amber-400" aria-hidden="true" />
             100% Non-Custodial · Atomic TX
           </span>
-          <a
-            href={solscanAccountUrl(FEE_RECEIVER_WALLET)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-mono hover:text-white"
-          >
-            Verify Fee Wallet
-            <ExternalLink className="h-3 w-3" aria-hidden="true" />
-          </a>
+          <div className="flex items-center gap-3">
+            <a
+              href={`${GITHUB_REPO_URL}/blob/main/app/src/lib/jupiterSwap.ts`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-semibold text-emerald-300 hover:underline"
+            >
+              Inspect Swap Code
+              <ExternalLink className="h-3 w-3" aria-hidden="true" />
+            </a>
+            <a
+              href={solscanAccountUrl(FEE_RECEIVER_WALLET)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-mono hover:text-white"
+            >
+              Verify Fee Wallet
+              <ExternalLink className="h-3 w-3" aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </div>
     </section>

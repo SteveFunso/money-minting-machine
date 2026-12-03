@@ -29,6 +29,7 @@ import {
 import {
   CALLOUT_PROGRAM_ID,
   ENV_ADMIN_WALLET,
+  GITHUB_REPO_URL,
   SOLANA_CLUSTER,
   solscanAccountUrl,
 } from "./lib/constants";
@@ -326,15 +327,25 @@ export function CalloutShell() {
 
       <footer className="border-t border-borderSubtle/70 bg-surface/40 px-4 py-5 text-xs text-slate-400">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2">
-          <span>CALLOUT Protocol · 100% Non-Custodial Parimutuel Escrows on Solana</span>
-          <a
-            href={solscanAccountUrl(CALLOUT_PROGRAM_ID)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-mono hover:text-white"
-          >
-            Program: {CALLOUT_PROGRAM_ID.slice(0, 8)}...{CALLOUT_PROGRAM_ID.slice(-6)}
-          </a>
+          <span>CALLOUT Protocol · 100% Open-Source &amp; Non-Custodial on Solana</span>
+          <div className="flex flex-wrap items-center gap-4">
+            <a
+              href={GITHUB_REPO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-emerald-300 hover:underline"
+            >
+              100% Open Source (GitHub)
+            </a>
+            <a
+              href={solscanAccountUrl(CALLOUT_PROGRAM_ID)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono hover:text-white"
+            >
+              Program: {CALLOUT_PROGRAM_ID.slice(0, 8)}...{CALLOUT_PROGRAM_ID.slice(-6)}
+            </a>
+          </div>
         </div>
       </footer>
 

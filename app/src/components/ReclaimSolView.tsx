@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import {
   FEE_RECEIVER_WALLET,
+  GITHUB_REPO_URL,
   RECLAIM_SERVICE_FEE_BPS,
   solscanAccountUrl,
 } from "../lib/constants";
@@ -305,16 +306,27 @@ export function ReclaimSolView({
             <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
             Only closes 0-balance accounts · Never touches tokens with value
           </span>
-          <a
-            href={solscanAccountUrl(FEE_RECEIVER_WALLET)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-mono hover:text-white"
-          >
-            <Sparkles className="h-3 w-3 text-amber-400" aria-hidden="true" />
-            Fee Treasury
-            <ExternalLink className="h-3 w-3" aria-hidden="true" />
-          </a>
+          <div className="flex items-center gap-3">
+            <a
+              href={`${GITHUB_REPO_URL}/blob/main/app/src/lib/reclaimSol.ts`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-semibold text-emerald-300 hover:underline"
+            >
+              Inspect Source Code
+              <ExternalLink className="h-3 w-3" aria-hidden="true" />
+            </a>
+            <a
+              href={solscanAccountUrl(FEE_RECEIVER_WALLET)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-mono hover:text-white"
+            >
+              <Sparkles className="h-3 w-3 text-amber-400" aria-hidden="true" />
+              Fee Treasury
+              <ExternalLink className="h-3 w-3" aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </div>
     </section>

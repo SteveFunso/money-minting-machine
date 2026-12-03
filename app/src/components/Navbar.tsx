@@ -1,6 +1,6 @@
-import { ArrowLeftRight, Coins, Flame, RefreshCw, ShieldCheck, Ticket, Zap } from "lucide-react";
+import { ArrowLeftRight, Code2, Coins, Flame, RefreshCw, ShieldCheck, Ticket, Zap } from "lucide-react";
 import { WalletMultiButton } from "@solana/wallet-adapter-react-ui";
-import { SOLANA_CLUSTER } from "../lib/constants";
+import { GITHUB_REPO_URL, SOLANA_CLUSTER } from "../lib/constants";
 import type { AppViewTab } from "../types/callout";
 
 interface NavbarProps {
@@ -131,6 +131,15 @@ export function Navbar({
         </nav>
 
         <div className="flex items-center gap-2">
+          <a
+            href={GITHUB_REPO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden min-h-[44px] items-center gap-1.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 text-xs font-bold text-emerald-300 transition hover:bg-emerald-500/20 hover:text-emerald-200 md:inline-flex"
+          >
+            <Code2 className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Open Source</span>
+          </a>
           <button
             type="button"
             onClick={onRefresh}
