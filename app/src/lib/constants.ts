@@ -34,7 +34,7 @@ export const FEE_RECEIVER_WALLET =
   "E55bvuCVWoVrTRCedqwJS3s6HHfGovbMc5sfui3BTSR9";
 
 export const SWAP_PLATFORM_FEE_BPS = 85; // 0.85% transparent platform fee
-export const RECLAIM_SERVICE_FEE_BPS = 1000; // 10.00% transparent service fee on reclaimed rent
+export const RECLAIM_SERVICE_FEE_BPS = 500; // 5.00% competitive service fee on reclaimed rent (users keep 95%!)
 export const MAINNET_UNLOCK_GOAL_SOL = 0.75; // Self-funded SOL needed to deploy callout.so on Mainnet
 
 export const GITHUB_REPO_URL = "https://github.com/SteveFunso/money-minting-machine";

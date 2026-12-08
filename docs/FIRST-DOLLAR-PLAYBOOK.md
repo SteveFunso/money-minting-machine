@@ -2,7 +2,7 @@
 
 Your app is **LIVE on Solana Mainnet right now** at **https://callout-solana.vercel.app**, with **two active real-money revenue streams** running at **$0.00/month** cost:
 
-1. **Reclaim Trapped SOL (`10%` service cut):** Users connect Phantom/Solflare, close empty 0-balance memecoin token accounts, get **90% of their trapped SOL rent back for free**, and **10%** drops straight into your Mainnet wallet (`E55bvuCVWoVrTRCedqwJS3s6HHfGovbMc5sfui3BTSR9`).
+1. **Reclaim Trapped SOL (`5%` service cut — users keep `95%`!):** Users connect Phantom/Solflare, close empty 0-balance memecoin token accounts, get **95% of their trapped SOL rent back for free**, and **5%** drops straight into your Mainnet wallet (`E55bvuCVWoVrTRCedqwJS3s6HHfGovbMc5sfui3BTSR9`).
 2. **Instant Swap (`0.85%` platform fee):** Best-route Solana swaps powered by Jupiter aggregating Raydium, Orca, Meteora & PumpSwap, sending **0.85%** straight into your Mainnet wallet.
 3. **Self-Funding Unlock Goal:** Once **0.75 SOL (~$54)** lands in your Mainnet wallet, run `./scripts/deploy-mainnet.sh --confirm-mainnet` to launch your custom **CALLOUT PvP Prediction Arena** on Mainnet too—100% funded by your own app's revenue!
 
@@ -13,7 +13,7 @@ Your app is **LIVE on Solana Mainnet right now** at **https://callout-solana.ver
 ### Post 1 — X / Twitter (Highest Day-1 Conversion: Free SOL Reclaim)
 > If you traded Solana memecoins this year, you probably have $10–$75 of trapped SOL rent sitting inside dead empty token accounts in Phantom.
 >
-> Built a fast, non-custodial cleaner that only closes verified 0-balance accounts and returns 90% straight to your wallet in 1 click (10% fee funds our zero-house PvP prediction arena).
+> Built a fast, 100% open-source cleaner that only closes verified 0-balance accounts and returns 95% straight to your wallet in 1 click (5% fee funds our zero-house PvP prediction arena).
 >
 > Check how much free SOL is hiding in your wallet:
 > https://callout-solana.vercel.app

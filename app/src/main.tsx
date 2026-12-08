@@ -1,5 +1,6 @@
 import { StrictMode, useMemo } from "react";
 import { createRoot } from "react-dom/client";
+import { Analytics } from "@vercel/analytics/react";
 import { ConnectionProvider, WalletProvider } from "@solana/wallet-adapter-react";
 import { WalletModalProvider } from "@solana/wallet-adapter-react-ui";
 import { PhantomWalletAdapter, SolflareWalletAdapter } from "@solana/wallet-adapter-wallets";
@@ -16,6 +17,7 @@ function Root() {
       <WalletProvider wallets={wallets} autoConnect>
         <WalletModalProvider>
           <CalloutShell />
+          <Analytics />
         </WalletModalProvider>
       </WalletProvider>
     </ConnectionProvider>

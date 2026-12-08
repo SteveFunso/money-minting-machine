@@ -34,7 +34,7 @@ export function SelfFundingBanner({
             <span>Self-Funding Mainnet PvP Arena Unlock</span>
           </div>
           <p className="text-sm text-slate-200">
-            <strong>Instant Swap (0.85%)</strong> and <strong>Reclaim SOL (10%)</strong> are{" "}
+            <strong>Instant Swap (0.85%)</strong> and <strong>Reclaim SOL (5%)</strong> are{" "}
             <span className="font-bold text-emerald-400">LIVE on Solana Mainnet</span> right now.
             Once fees hit <strong className="font-mono">{MAINNET_UNLOCK_GOAL_SOL} SOL</strong>, the
             custom CALLOUT PvP Prediction Arena deploys to Mainnet 100% self-funded!

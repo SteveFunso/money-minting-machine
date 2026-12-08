@@ -24,12 +24,12 @@ function makeSplTokenAccountBytes(
 }
 
 describe("Mainnet Reclaim Trapped SOL utilities", () => {
-  it("computes 90% user / 10% protocol split cleanly for 5+ accounts from 0 SOL treasury", () => {
-    const fiveAccounts = Array.from({ length: 5 }, () => ({ lamports: 2_039_280 }));
-    const res = computeReclaimBreakdown(fiveAccounts, 0);
-    expect(res.totalReclaimLamports).toBe(10_196_400);
-    expect(res.serviceFeeLamports).toBe(1_019_640); // > 890,880 rent min!
-    expect(res.userNetLamports).toBe(9_176_760);
+  it("computes 95% user / 5% protocol split cleanly for 10+ accounts from 0 SOL treasury", () => {
+    const tenAccounts = Array.from({ length: 10 }, () => ({ lamports: 2_039_280 }));
+    const res = computeReclaimBreakdown(tenAccounts, 0);
+    expect(res.totalReclaimLamports).toBe(20_392_800);
+    expect(res.serviceFeeLamports).toBe(1_019_640); // 5% > 890,880 rent min!
+    expect(res.userNetLamports).toBe(19_373_160);
     expect(res.feeWaivedForRent).toBe(false);
   });
 
@@ -40,10 +40,10 @@ describe("Mainnet Reclaim Trapped SOL utilities", () => {
     expect(res.userNetLamports).toBe(2_039_280);
     expect(res.feeWaivedForRent).toBe(true);
 
-    // Once treasury has >= 0.0009 SOL, 1-account reclaim collects 10% cleanly
+    // Once treasury has >= 0.0009 SOL, 1-account reclaim collects 5% cleanly
     const funded = computeReclaimBreakdown(oneAccount, 1_000_000);
-    expect(funded.serviceFeeLamports).toBe(203_928);
-    expect(funded.userNetLamports).toBe(1_835_352);
+    expect(funded.serviceFeeLamports).toBe(101_964);
+    expect(funded.userNetLamports).toBe(1_937_316);
   });
 
   it("only marks 0-balance, initialized, owner-matched SPL accounts as safely closeable", () => {
